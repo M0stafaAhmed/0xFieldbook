@@ -51,6 +51,22 @@ try {
     assert.equal(await page.locator(".sidebar").isVisible(),w>=1024);
     assert.equal(await open.isVisible(),w<1024);
   }
+  // Independent narrow-screen page loads and repeated resize round trips.
+  // Wait for layout to settle rather than measuring during a viewport update.
+  for (const w of [320,360,768,1023,1024,1280,320,1024,320]) {
+    await page.setViewportSize({width:w,height:800});
+    await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+    assert.ok(await widthOK(),"settled resize overflow "+w);
+  }
+  for (const scheme of ["light","dark"]) {
+    const fresh=await browser.newPage({viewport:{width:320,height:800},colorScheme:scheme,reducedMotion:"reduce"});
+    await fresh.goto(url+"/");
+    await fresh.waitForFunction(()=>document.querySelector("[data-theme-controls]")?.hasAttribute("data-ready"));
+    await fresh.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+    assert.ok(await fresh.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),"fresh 320px overflow "+scheme);
+    await fresh.close();
+  }
+  console.log("Repeated settled resizes and fresh 320px light/dark loads passed.");
   await page.setViewportSize({width:390,height:844});
   await visit("/machines/ve-01/user");
   await open.click();await dialog.waitFor({state:"visible"});
