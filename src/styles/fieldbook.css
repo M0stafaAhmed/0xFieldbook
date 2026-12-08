@@ -1,0 +1,83 @@
+/* Phases 2–3: presentation-only branding and section identities. */
+:root {
+  --section-home: #D4922A;
+  --section-machines: #69C6D0;
+  --section-methodology: #E5B45E;
+  --section-poc-library: #B7A4ED;
+  --section-lessons: #E29D79;
+  --section-timeline: #82B8F5;
+  --section-exam: #88C79A;
+  --section-search: #A7B5C8;
+}
+:root[data-theme="light"] {
+  --section-home: #8B570E;
+  --section-machines: #176B77;
+  --section-methodology: #8B570E;
+  --section-poc-library: #65539A;
+  --section-lessons: #99451F;
+  --section-timeline: #255E94;
+  --section-exam: #286A43;
+  --section-search: #505A65;
+}
+[data-section], [data-fieldbook-section] { --section-accent: var(--section-home); }
+[data-section="machines"], [data-fieldbook-section="machines"] { --section-accent: var(--section-machines); }
+[data-section="methodology"], [data-fieldbook-section="methodology"] { --section-accent: var(--section-methodology); }
+[data-section="poc-library"], [data-fieldbook-section="poc-library"] { --section-accent: var(--section-poc-library); }
+[data-section="lessons"], [data-fieldbook-section="lessons"] { --section-accent: var(--section-lessons); }
+[data-section="timeline"], [data-fieldbook-section="timeline"] { --section-accent: var(--section-timeline); }
+[data-section="exam"], [data-fieldbook-section="exam"] { --section-accent: var(--section-exam); }
+[data-section="search"], [data-fieldbook-section="search"] { --section-accent: var(--section-search); }
+.fieldbook-icon { flex: 0 0 auto; display: inline-block; vertical-align: middle; }
+.fieldbook-brand { display:flex; align-items:center; gap:10px; line-height:1.25; letter-spacing:-.025em; }
+.fieldbook-brand img { flex-shrink:0; }
+.fieldbook-brand small { display:block; font-size:var(--text-xs); font-weight:400; letter-spacing:0; color:var(--text-secondary); margin-top:3px; }
+.fieldbook-nav-label { display:flex; align-items:center; gap:8px; }
+.fieldbook-nav-label .fieldbook-icon { width:16px; height:16px; color:var(--section-accent); }
+.fieldbook-mobile-brand { display:none; }
+@media(max-width:767px) {
+  .fieldbook-mobile-brand { display:inline-flex; align-items:center; margin-bottom:3px; }
+}
+.fieldbook-section-band {
+  display:flex; align-items:center; gap:8px; max-width:var(--content-max-width);
+  width:100%; margin:0 auto; padding:var(--space-4) var(--space-5) 0;
+  color:var(--section-accent); font-size:var(--text-xs); font-weight:700;
+  letter-spacing:.07em; text-transform:uppercase;
+}
+.fieldbook-section-band .fieldbook-icon { width:19px; height:19px; }
+.fieldbook-hero {
+  position:relative; padding:clamp(20px,4vw,48px); margin-bottom:var(--space-5);
+  border:1px solid var(--border-strong); border-radius:var(--radius-lg);
+  border-top:3px solid var(--section-home);
+  background: radial-gradient(ellipse at 100% 0%,color-mix(in srgb,var(--section-home) 9%,transparent),transparent 65%),var(--bg-surface);
+}
+.fieldbook-hero-brand { display:flex; align-items:center; gap:12px; color:var(--text-primary); font-weight:800; font-size:clamp(1.65rem,4.5vw,2.8rem); letter-spacing:-.045em; margin-bottom:var(--space-4); }
+.fieldbook-hero-brand img { flex-shrink:0; width:clamp(36px,7vw,56px); height:auto; }
+.fieldbook-eyebrow { font-size:var(--text-xs); font-weight:700; text-transform:uppercase; letter-spacing:.12em; color:var(--section-home); margin-bottom:8px; }
+.fieldbook-tagline { font-size:clamp(1.45rem,3.1vw,2.4rem); font-weight:700; line-height:1.2; letter-spacing:-.035em; margin:0 0 12px; }
+.fieldbook-byline { color:var(--text-secondary); font-size:var(--text-sm); margin-bottom:var(--space-5); }
+.fieldbook-byline a { text-decoration:underline; text-underline-offset:3px; }
+.fieldbook-hero h1 { font-size:clamp(1.1rem,2.1vw,1.5rem); line-height:1.35; margin-bottom:12px; }
+.fieldbook-hero > p:not([class]) { max-width:72ch; color:var(--text-secondary); }
+.fieldbook-hero-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:var(--space-5); }
+.fieldbook-action { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:44px; padding:10px 16px; font-size:var(--text-sm); font-weight:600; color:var(--text-primary); background:var(--bg-surface-raised); border:1px solid var(--border-strong); border-radius:var(--radius-md); }
+.fieldbook-action-primary { color:var(--badge-filled-ink); background:var(--accent-amber); border-color:var(--accent-amber); }
+.fieldbook-metrics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--space-3); margin-bottom:var(--space-7); }
+.fieldbook-metrics > div { display:flex; flex-direction:column; justify-content:center; min-width:0; padding:var(--space-4); border:1px solid var(--border-subtle); border-radius:var(--radius-md); background:var(--bg-surface); }
+.fieldbook-metrics strong { font-family:var(--font-mono); font-size:var(--text-2xl); line-height:1.2; font-variant-numeric:tabular-nums; color:var(--text-primary); }
+.fieldbook-metrics span { font-size:var(--text-xs); color:var(--text-secondary); overflow-wrap:anywhere; margin-top:6px; }
+.fieldbook-heading { display:flex; align-items:center; gap:8px; scroll-margin-top:100px; }
+.fieldbook-heading .fieldbook-icon { color:var(--section-accent); }
+.fieldbook-card { border-top:3px solid var(--section-accent); min-width:0; }
+.fieldbook-card:hover { border-color:var(--section-accent); }
+.fieldbook-card-icon { width:40px; height:40px; display:grid; place-items:center; color:var(--section-accent); background:color-mix(in srgb,var(--section-accent) 12%,var(--bg-surface)); border-radius:var(--radius-md); margin-bottom:var(--space-3); }
+body:not([data-fieldbook-section="home"]) main .card { border-top:3px solid var(--section-accent); }
+body:not([data-fieldbook-section="home"]) main .card:hover { border-color:var(--section-accent); }
+@media(max-width:767px) {
+  .fieldbook-section-band { padding-inline:var(--space-4); }
+  .fieldbook-metrics { gap:6px; }
+  .fieldbook-metrics > div { padding:10px 8px; }
+  .fieldbook-metrics strong { font-size:var(--text-xl); }
+}
+@media(max-width:360px) {
+  .fieldbook-hero-actions .fieldbook-action { width:100%; }
+}

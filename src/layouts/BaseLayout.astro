@@ -7,6 +7,9 @@ import "../styles/global.css";
 import "../styles/prose.css";
 import "../styles/interactive.css";
 import "../styles/theme.css";
+import "../styles/fieldbook.css";
+import FieldbookIcon from "../components/FieldbookIcon.astro";
+import { sectionFor, SECTION_LABELS } from "../lib/fieldbook-ui";
 import CodeCopy from "../components/CodeCopy.astro";
 import Sidebar from "../components/Sidebar.astro";
 import TopNav from "../components/TopNav.astro";
@@ -16,6 +19,7 @@ interface Props {
   currentRoute: string;
 }
 const { title, currentRoute } = Astro.props;
+const section = sectionFor(currentRoute);
 ---
 
 <!doctype html>
@@ -37,24 +41,26 @@ const { title, currentRoute } = Astro.props;
       })();
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title} · OSCP Exam PoC</title>
+    <title>{title} · 0xFieldbook</title>
+    <link rel="icon" type="image/svg+xml" href="/fieldbook-mark.svg" />
     <meta
       name="description"
       content="OSCP-style examination report: machines, methodology, reusable proof-of-concept techniques and evidence."
     />
   </head>
-  <body>
+  <body data-fieldbook-section={section}>
     <a href="#main-content" class="skip-link">Skip to main content</a>
     <div class="app-shell">
       <Sidebar currentRoute={currentRoute} />
       <div class="main-content">
         <TopNav currentRoute={currentRoute} />
         <main id="main-content" tabindex="-1">
+          {section !== "home" && <div class="fieldbook-section-band" data-section={section}><FieldbookIcon section={section} /><span>{SECTION_LABELS[section]}</span></div>}
           <slot />
         </main>
         <footer class="content-container" style="padding-top: 0;">
           <p style="color: var(--text-muted); font-size: var(--text-xs);">
-            OSCP-Exam-PoC — static examination report. Built with Astro.
+            <strong>0xFieldbook</strong> — static examination report. Built with Astro.
           </p>
         </footer>
       </div>
