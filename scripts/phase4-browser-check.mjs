@@ -41,6 +41,12 @@ try {
   assert.equal(await page.locator(".sidebar").isVisible(),true);
   for (const w of [320,360,768,1023,1024,1280]) {
     await page.setViewportSize({width:w,height:800});
+    if (!(await widthOK())) {
+      console.log("Responsive overflow diagnostics", await page.evaluate(() => ({
+        viewport:innerWidth, root:document.documentElement.scrollWidth,
+        elements:[...document.querySelectorAll("body *")].map(el=>{const r=el.getBoundingClientRect();return {tag:el.tagName,cls:String(el.className).slice(0,110),right:Math.round(r.right),left:Math.round(r.left),width:Math.round(r.width)}}).filter(r=>r.width>0&&r.right>innerWidth+1).slice(0,25)
+      })));
+    }
     assert.ok(await widthOK(),"homepage overflow "+w);
     assert.equal(await page.locator(".sidebar").isVisible(),w>=1024);
     assert.equal(await open.isVisible(),w<1024);
