@@ -18,6 +18,8 @@ jobs:
       - run: npm ci
       - run: npm run check
       - run: npm run build
+      - name: Verify Phase 1 theme behavior
+        run: node scripts/theme-phase1-check.mjs
       - name: Verify VE-01 attack-chain diagram
         run: |
           test -s dist/diagrams/ve-01-attack-chain.svg

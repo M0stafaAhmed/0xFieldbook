@@ -1,8 +1,6 @@
 /*
  * Design tokens, transcribed exactly from reports/phase-4-design-system.md.
- * Dark is the only implemented theme (Phase 4 §6: a light theme was
- * deliberately deferred, not an oversight). Token names match the report
- * 1:1 so any future change stays traceable to its source section.
+ * Phase 1 adds a light override below; default dark tokens remain the baseline.
  */
 
 :root {
@@ -11,6 +9,11 @@
   --bg-surface: #1c1f26;
   --bg-surface-raised: #242832;
   --bg-code: #10121660;
+  --bg-syntax: #1c1f26;
+  --text-syntax: #e8e9ec;
+  --badge-filled-ink: #15171c;
+  --theme-preview-bg: #F3F2EE;
+  --theme-preview-ink: #292E35;
   --border-subtle: #2d3139;
   --border-strong: #3a3f4a;
   --text-primary: #e8e9ec;
@@ -25,7 +28,7 @@
   --status-reported: #d4922a;
   --status-inferred: #c9a85a;
   --status-not-recorded: #8b93a1;
-  --status-attempted: #c45a4a;
+  --status-attempted: #d16b5c;
   --status-hypothesis: #8a7fc4;
 
   --difficulty-very-easy: #4fae6c;
@@ -99,3 +102,36 @@
      --breakpoint-lg: 1024px
      --breakpoint-xl: 1280px
 */
+
+/* Phase 1: warm light surfaces; semantic colors tuned for light backgrounds. */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg-base: #F3F2EE;
+  --bg-surface: #FAF9F6;
+  --bg-surface-raised: #E9E8E3;
+  --bg-code: #1c1f26;
+  --border-subtle: #D3D2CC;
+  --border-strong: #7B807B;
+  --text-primary: #292E35;
+  --text-secondary: #505A65;
+  --text-muted: #59646E;
+  --accent-amber: #8B570E;
+  --accent-amber-dim: #765018;
+  --accent-cyan: #176B77;
+  --status-confirmed: #286A43;
+  --status-reported: #8B570E;
+  --status-inferred: #775B21;
+  --status-not-recorded: #59646E;
+  --status-attempted: #A33E36;
+  --status-hypothesis: #65539A;
+  --difficulty-very-easy: #286A43;
+  --difficulty-easy: #366333;
+  --difficulty-medium: #8B570E;
+  --difficulty-hard: #99451F;
+  --difficulty-insane: #A33E36;
+  --badge-filled-ink: #FAF9F6;
+  --shadow-sm: 0 2px 8px rgba(41, 46, 53, .10);
+  --shadow-md: 0 4px 16px rgba(41, 46, 53, .16);
+  --theme-preview-bg: #15171C;
+  --theme-preview-ink: #E8E9EC;
+}

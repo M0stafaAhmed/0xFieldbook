@@ -464,7 +464,7 @@ code {
 }
 
 .badge--filled {
-  color: var(--bg-base);
+  color: var(--badge-filled-ink);
 }
 
 .badge--outline {
