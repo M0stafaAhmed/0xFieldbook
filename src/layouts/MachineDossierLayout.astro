@@ -36,13 +36,11 @@ const tabs = [
       <h1>{title}</h1>
     </header>
 
-    <div role="tablist" aria-label={`${machineId} dossier sections`} class="machine-tabs">
+    <nav aria-label={`${machineId} dossier sections`} class="machine-tabs">
       {
         tabs.map((tab) => (
           <a
             href={tab.href}
-            role="tab"
-            aria-selected={activePhase === tab.key ? "true" : "false"}
             aria-current={activePhase === tab.key ? "page" : undefined}
             class="machine-tab"
           >
@@ -50,9 +48,9 @@ const tabs = [
           </a>
         ))
       }
-    </div>
+    </nav>
 
-    <div role="tabpanel">
+    <div>
       <slot />
     </div>
   </div>
@@ -81,7 +79,7 @@ const tabs = [
     text-decoration: none;
   }
 
-  .machine-tab[aria-selected="true"] {
+  .machine-tab[aria-current="page"] {
     color: var(--accent-amber);
     border-bottom-color: var(--accent-amber);
   }

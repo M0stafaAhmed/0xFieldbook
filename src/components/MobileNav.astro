@@ -1,83 +1,22 @@
 ---
-// Mobile navigation drawer, built with the "checkbox hack": a visually
-// hidden checkbox plus two <label for="..."> controls (open/close) and a
-// CSS sibling selector. This needs zero JavaScript to open or close
-// (Phase 5 §4), while still giving an explicit, keyboard-operable close
-// button, which a bare <details> element cannot. Only visible below the
-// md breakpoint (see global.css).
-import { NAV_GROUPS, MACHINES } from "../data/navGroups";
-import { getGroupRoutes } from "../data/routes";
-
-interface Props {
-  currentRoute: string;
-}
+import NavLinks from "./NavLinks.astro";
+interface Props { currentRoute: string }
 const { currentRoute } = Astro.props;
-
-function isActive(route: string) {
-  return route === currentRoute;
-}
 ---
-
-<div class="mobile-nav-root">
-  <input type="checkbox" id="mobile-nav-toggle" class="mobile-nav-checkbox" />
-  <label for="mobile-nav-toggle" class="mobile-menu-toggle">
-    <span aria-hidden="true">&#9776;</span> Menu
-  </label>
-  <nav class="mobile-nav" aria-label="Primary navigation (mobile)">
-    <label for="mobile-nav-toggle" class="mobile-nav-close">
-      <span aria-hidden="true">&times;</span> Close
-    </label>
-    <ul>
-      {
-        NAV_GROUPS.map((group) => (
-          <li>
-            <a
-              href={group.indexRoute}
-              class="sidebar-link"
-              aria-current={isActive(group.indexRoute) ? "page" : undefined}
-            >
-              {group.label}
-            </a>
-            {group.expandable && (
-              <ul class="sidebar-sublist">
-                {group.key === "Machines"
-                  ? MACHINES.map((m) => (
-                      <li>
-                        <a
-                          href={`/machines/${m.slug}`}
-                          class="sidebar-link"
-                          aria-current={isActive(`/machines/${m.slug}`) ? "page" : undefined}
-                        >
-                          {m.id}
-                        </a>
-                      </li>
-                    ))
-                  : getGroupRoutes(group.key)
-                      .filter((r) => r.route !== group.indexRoute)
-                      .map((r) => (
-                        <li>
-                          <a
-                            href={r.route}
-                            class="sidebar-link"
-                            aria-current={isActive(r.route) ? "page" : undefined}
-                          >
-                            {r.title}
-                          </a>
-                        </li>
-                      ))}
-              </ul>
-            )}
-          </li>
-        ))
-      }
-    </ul>
-  </nav>
+<div class="mobile-nav-root" data-mobile-nav>
+  <button type="button" class="mobile-menu-toggle" data-menu-open aria-controls="fieldbook-menu" aria-expanded="false" aria-haspopup="dialog" hidden>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span class="nav-button-label">Menu</span>
+  </button>
+  <details class="mobile-fallback" data-menu-fallback>
+    <summary class="mobile-menu-toggle">Menu</summary>
+    <nav aria-label="Content sections (mobile)" data-menu-links><NavLinks currentRoute={currentRoute} /></nav>
+  </details>
+  <dialog id="fieldbook-menu" class="fieldbook-menu-dialog" aria-labelledby="fieldbook-menu-title">
+    <div class="fieldbook-menu-header">
+      <h2 id="fieldbook-menu-title">Explore 0xFieldbook</h2>
+      <button type="button" class="mobile-nav-close" data-menu-close autofocus aria-label="Close menu">Close <span aria-hidden="true">×</span></button>
+    </div>
+    <div data-menu-body></div>
+  </dialog>
 </div>
-
-<script>
-  // Escape closes the open mobile drawer and returns focus to its control (keyboard parity with Close).
-  document.addEventListener("keydown", (e) => {
-    const box = document.getElementById("mobile-nav-toggle") as HTMLInputElement | null;
-    if (e.key === "Escape" && box?.checked) { box.checked = false; box.focus(); }
-  });
-</script>
+<script is:inline src="/navigation.js" defer></script>

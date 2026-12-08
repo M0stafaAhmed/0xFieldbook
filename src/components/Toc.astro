@@ -4,7 +4,7 @@ const items = Astro.props.headings.filter((h) => h.depth === 2 || h.depth === 3)
 ---
 
 {
-  items.length >= 6 && (
+  items.length >= 3 && (
     <details class="toc">
       <summary>On this page ({items.length} sections)</summary>
       <ol>
