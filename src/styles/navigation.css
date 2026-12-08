@@ -32,7 +32,7 @@
 .fieldbook-menu-dialog .sidebar-link, .mobile-fallback .sidebar-link { min-height:44px; }
 .fieldbook-menu-dialog .sidebar-group summary, .mobile-fallback .sidebar-group summary { min-height:44px; }
 .fieldbook-menu-dialog .sidebar-group summary::after, .mobile-fallback .sidebar-group summary::after { margin-right:8px; }
-html[data-menu-open] { overflow:hidden; }
+html[data-nav-modal-open] { overflow:hidden; }
 .mobile-fallback > summary { list-style:none; cursor:pointer; }
 .mobile-fallback > summary::-webkit-details-marker { display:none; }
 .mobile-fallback nav { position:absolute; top:100%; right:0; background:var(--bg-surface-raised); border:1px solid var(--control-border); width:min(100vw,420px); padding:16px; max-height:75vh; overflow:auto; white-space:normal; box-shadow:var(--shadow-md); }

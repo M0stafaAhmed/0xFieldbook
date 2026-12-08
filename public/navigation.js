@@ -16,7 +16,7 @@
   function hide() { if (dialog.open) dialog.close(); }
   function reset() {
     opener.setAttribute("aria-expanded", "false");
-    delete document.documentElement.dataset.menuOpen;
+    delete document.documentElement.dataset.navModalOpen;
     if (compact.matches) opener.focus({preventScroll:true});
     else {
       const active = document.querySelector('.sidebar a[aria-current="page"]') || document.querySelector(".sidebar-brand");
@@ -28,7 +28,7 @@
     try {
       dialog.showModal();
       opener.setAttribute("aria-expanded", "true");
-      document.documentElement.dataset.menuOpen = "";
+      document.documentElement.dataset.navModalOpen = "";
     } catch {
       // Restore a working disclosure if the native modal cannot be opened.
       fallback.append(links);
