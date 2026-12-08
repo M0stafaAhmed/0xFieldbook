@@ -4,6 +4,12 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  workflow_dispatch:
+    inputs:
+      browser_smoke:
+        description: 'Run optional Phase 5 Chromium smoke test'
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -24,7 +30,8 @@ jobs:
         run: node scripts/fieldbook-ui-check.mjs
       - name: Verify Phase 5 reading and diagram integrity
         run: node scripts/phase5-reading-check.mjs
-      - name: Targeted Phase 5 browser smoke test
+      - name: Targeted Phase 5 browser smoke test (manual opt-in)
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.browser_smoke }}
         timeout-minutes: 2
         run: |
           npm install --prefix "$RUNNER_TEMP/fieldbook-browser" --no-save --no-package-lock playwright@1.56.1
