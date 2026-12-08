@@ -22,7 +22,9 @@ jobs:
         run: node scripts/theme-phase1-check.mjs
       - name: Verify Fieldbook branding and section identity
         run: node scripts/fieldbook-ui-check.mjs
-      - name: Verify Phase 4 browser interactions
+      - name: Verify Phase 5 reading and diagram integrity
+        run: node scripts/phase5-reading-check.mjs
+      - name: Verify Phase 4 and 5 browser interactions
         run: |
           npm install --prefix "$RUNNER_TEMP/fieldbook-browser" --no-save --no-package-lock playwright@1.56.1
           PLAYWRIGHT_MODULE="$RUNNER_TEMP/fieldbook-browser/node_modules/playwright/index.mjs" CHROME_BIN="$(command -v google-chrome)" node scripts/phase4-browser-check.mjs

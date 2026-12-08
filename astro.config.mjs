@@ -26,7 +26,7 @@ export default defineConfig({
       gfm: true,
       smartypants: false,
     }),
-    shikiConfig: { theme: "github-dark" },
+    shikiConfig: { themes: { light: "github-light", dark: "github-dark" }, defaultColor: false },
   },
   // Phase 6 / D12: fails the build if any original flag value or the flag-format token is published.
   integrations: [flagLeakGate()],

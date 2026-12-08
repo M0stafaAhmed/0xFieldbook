@@ -1,0 +1,46 @@
+/* Phase 5: reading presentation only. Existing document strings and code are untouched. */
+.doc-body { max-width: 1000px; margin-inline: auto; line-height: 1.75; }
+.doc-body > p, .doc-body > ul, .doc-body > ol, .doc-body > blockquote {
+  max-width: 78ch;
+}
+.doc-body > p { margin-bottom: 1.15em; }
+.doc-body h2 { line-height: 1.35; }
+.doc-body h3, .doc-body h4 { line-height: 1.4; }
+.doc-body pre {
+  color: var(--text-primary);
+  background-color: var(--bg-surface-raised) !important;
+  max-width: 100%; min-width: 0;
+  padding: 16px;
+  line-height: 1.65;
+  tab-size: 4;
+}
+.doc-body pre.astro-code, .doc-body pre.astro-code span {
+  color: var(--shiki-dark, inherit);
+  font-style: var(--shiki-dark-font-style, normal);
+  font-weight: var(--shiki-dark-font-weight, normal);
+  text-decoration: var(--shiki-dark-text-decoration, none);
+}
+:root[data-theme="light"] .doc-body pre.astro-code,
+:root[data-theme="light"] .doc-body pre.astro-code span {
+  color: var(--shiki-light, inherit);
+  font-style: var(--shiki-light-font-style, normal);
+  font-weight: var(--shiki-light-font-weight, normal);
+  text-decoration: var(--shiki-light-text-decoration, none);
+}
+.doc-body .code-block { display: flex; flex-direction: column; overflow: visible; min-width: 0; background: var(--bg-surface-raised); }
+.doc-body .code-block > pre { order: 1; margin: 0; border: 0; border-radius: 0 0 var(--radius-md) var(--radius-md); padding: 16px; }
+.doc-body .code-copy { position: static; align-self: flex-end; min-height: 36px; margin: 6px 8px; }
+.doc-body .table-wrap { max-width: 100%; }
+.doc-body td, .doc-body th { padding: 10px 12px; }
+.doc-body figcaption { max-width: 78ch; line-height: 1.6; }
+.doc-body [data-theme-image="light"] { display: none !important; }
+:root[data-theme="light"] .doc-body [data-theme-image="dark"] { display: none !important; }
+:root[data-theme="light"] .doc-body picture[data-theme-image="light"],
+:root[data-theme="light"] .doc-body img[data-theme-image="light"] { display: block !important; }
+.evidence-panel, .redaction-note { line-height: 1.65; }
+.evidence-panel .evidence-expl { flex-basis: 100%; }
+@media (max-width: 767px) {
+  .doc-body { line-height: 1.7; }
+  .doc-body pre { padding: 12px; }
+  .doc-body .code-block > pre { padding: 12px; }
+}
