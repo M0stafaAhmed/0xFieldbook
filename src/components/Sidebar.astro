@@ -5,6 +5,8 @@
 // disabled, per Phase 5 §4/§5 ("avoid introducing JavaScript solely to
 // open or close navigation").
 import { NAV_GROUPS, MACHINES } from "../data/navGroups";
+import FieldbookIcon from "./FieldbookIcon.astro";
+import { sectionFor } from "../lib/fieldbook-ui";
 import { getGroupRoutes } from "../data/routes";
 
 interface Props {
@@ -22,16 +24,16 @@ function isGroupActive(groupKey: string) {
 ---
 
 <aside class="sidebar" aria-label="Primary navigation">
-  <a href="/" class="sidebar-brand">OSCP Exam PoC</a>
+  <a href="/" class="sidebar-brand fieldbook-brand"><img src="/fieldbook-mark.svg" width="36" height="36" alt="" /><span>0xFieldbook<small>Security field notes</small></span></a>
   <nav aria-label="Content sections">
     <ul>
       {
         NAV_GROUPS.map((group) => (
-          <li class="sidebar-group-item">
+          <li class="sidebar-group-item" data-section={sectionFor(group.indexRoute)}>
             {group.expandable ? (
               <details class="sidebar-group" open={isGroupActive(group.key)}>
                 <summary>
-                  <span class="sidebar-link sidebar-group-label">{group.label}</span>
+                  <span class="sidebar-link sidebar-group-label fieldbook-nav-label"><FieldbookIcon section={sectionFor(group.indexRoute)} />{group.label}</span>
                 </summary>
                 <ul class="sidebar-sublist">
                   <li>
@@ -76,7 +78,7 @@ function isGroupActive(groupKey: string) {
                 class="sidebar-link"
                 aria-current={isActive(group.indexRoute) ? "page" : undefined}
               >
-                {group.label}
+                <span class="fieldbook-nav-label"><FieldbookIcon section={sectionFor(group.indexRoute)} />{group.label}</span>
               </a>
             )}
           </li>

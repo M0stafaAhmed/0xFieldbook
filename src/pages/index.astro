@@ -4,6 +4,8 @@
 // built from routes, content collections, and the examination participant's explicit
 // completion confirmation. Raw output preservation is not used to infer completion.
 import BaseLayout from "../layouts/BaseLayout.astro";
+import FieldbookIcon from "../components/FieldbookIcon.astro";
+import { sectionFor } from "../lib/fieldbook-ui";
 import { MACHINES } from "../data/navGroups";
 import { getGroupRoutes } from "../data/routes";
 import { evidenceItems } from "../lib/docs";
@@ -19,24 +21,35 @@ const counts = [
 ---
 
 <BaseLayout title="Dashboard" currentRoute="/">
-  <div class="content-container">
-    <header style="margin-bottom: var(--space-6);">
+  <div class="content-container fieldbook-home">
+    <header class="fieldbook-hero">
+      <div class="fieldbook-hero-brand"><img src="/fieldbook-mark.svg" width="56" height="56" alt="" /><span>0xFieldbook</span></div>
+      <p class="fieldbook-eyebrow">Offensive security · Field notes</p>
+      <p class="fieldbook-tagline">Investigate. Validate. Document.</p>
+      <p class="fieldbook-byline">By <a href="https://github.com/M0stafaAhmed">Mostafa Ahmed</a> · Cybersecurity engineer</p>
       <p class="card-meta">IT GATE Academy OSCP-Style Examination</p>
       <h1>OSCP Exam — Penetration Testing &amp; PoC Vault</h1>
       <p>
         This report documents {MACHINES.length} examination machines, the techniques used against them, and the lessons recorded along the way.
         Each machine has an Overview, a User record and a Root record. All user and root flags were obtained and submitted, as confirmed by the examination participant.
       </p>
+      <div class="fieldbook-hero-actions"><a class="fieldbook-action fieldbook-action-primary" href="#machines-heading">Explore dossiers <span aria-hidden="true">↓</span></a><a class="fieldbook-action" href="/methodology">Browse methodology</a></div>
     </header>
+    <div class="fieldbook-metrics" aria-label="Examination overview">
+      <div><strong>{MACHINES.length}</strong><span>Machine dossiers</span></div>
+      <div><strong>{evidence.length}</strong><span>Reported objectives</span></div>
+      <div><strong>{counts.reduce((total, item) => total + item.n, 0)}</strong><span>Reference documents</span></div>
+    </div>
 
     <section aria-labelledby="machines-heading" style="margin-bottom: var(--space-7);">
-      <h2 id="machines-heading">Machines</h2>
+      <h2 id="machines-heading" class="fieldbook-heading" data-section="machines"><FieldbookIcon section="machines" />Machines</h2>
       <div class="card-grid">
         {
           MACHINES.map((m) => {
             const rows = evidence.filter((e) => e.machine === m.id);
             return (
-              <a href={`/machines/${m.slug}`} class="card">
+              <a href={`/machines/${m.slug}`} class="card fieldbook-card" data-section="machines">
+                <div class="fieldbook-card-icon"><FieldbookIcon section="machines" /></div>
                 <h3>{m.id}</h3>
                 <p class="card-meta">{m.difficulty}</p>
                 <div class="chip-row" aria-label={`${m.id} flag completion`}>
@@ -54,17 +67,19 @@ const counts = [
     </section>
 
     <section aria-labelledby="explore-heading" style="margin-bottom: var(--space-7);">
-      <h2 id="explore-heading">Explore</h2>
+      <h2 id="explore-heading" class="fieldbook-heading">Explore</h2>
       <div class="card-grid">
         {
           counts.map((c) => (
-            <a href={c.href} class="card">
+            <a href={c.href} class="card fieldbook-card" data-section={sectionFor(c.href)}>
+              <div class="fieldbook-card-icon"><FieldbookIcon section={sectionFor(c.href)} /></div>
               <h3>{c.label}</h3>
               <p class="card-meta">{c.n} documents</p>
             </a>
           ))
         }
-        <a href="/timeline" class="card">
+        <a href="/timeline" class="card fieldbook-card" data-section="timeline">
+          <div class="fieldbook-card-icon"><FieldbookIcon section="timeline" /></div>
           <h3>Examination Timeline</h3>
           <p class="card-meta">Machine order and status</p>
         </a>
