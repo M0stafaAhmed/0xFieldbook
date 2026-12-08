@@ -63,6 +63,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   .top-nav-actions { gap:4px; margin-left:auto; }
   .top-nav-actions .nav-button-label { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; }
   .top-nav-actions .search-link, .top-nav-actions .mobile-menu-toggle { width:44px; padding:0; }
+  .top-nav-actions .search-link { position:relative; justify-content:center; gap:0; }
   .top-nav-actions .mobile-fallback .mobile-menu-toggle { width:auto; padding:0 8px; }
   .card-grid { grid-template-columns:minmax(0,1fr); }
   .search-toolbar { align-items:stretch; }
