@@ -106,5 +106,25 @@ try {
   await fallback.goto(url+"/"); await fallback.locator("[data-menu-fallback] > summary").click();
   assert.equal(await fallback.locator("[data-menu-fallback] nav").isVisible(),true);
   await fallback.close();
+  // Phase 5: representative reading page, two palettes, unchanged code and figure descriptions.
+  await visit("/machines/ve-01/user");
+  const darkFigure=page.locator('.doc-body [data-theme-image="dark"]').first();
+  const lightFigure=page.locator('.doc-body [data-theme-image="light"]').first();
+  assert.equal(await lightFigure.isVisible(),true);
+  assert.equal(await darkFigure.isVisible(),false);
+  const code=page.locator(".doc-body pre.astro-code").first();
+  const text=await code.textContent();
+  const lightInk=await code.evaluate(el=>getComputedStyle(el).color);
+  const lightBg=await code.evaluate(el=>getComputedStyle(el).backgroundColor);
+  await page.locator("[data-theme-toggle]").click();
+  assert.equal(await darkFigure.isVisible(),true);
+  assert.equal(await lightFigure.isVisible(),false);
+  assert.equal(await code.textContent(),text);
+  assert.notEqual(await code.evaluate(el=>getComputedStyle(el).backgroundColor),lightBg);
+  assert.notEqual(await code.evaluate(el=>getComputedStyle(el).color),lightInk);
+  const image=darkFigure.locator("img").first();
+  if(await image.count()) await image.evaluate(el=>el.decode());
+  assert.ok(await widthOK());
+  console.log("Phase 5 browser check passed: diagram variant and syntax palette switch, code text unchanged, mobile width.");
   console.log("Phase 4 Chromium checks passed: modal focus/inert/Escape/close/resize, 5 gating responsive widths plus non-gating 320px observations, active nested route, semantic page links, real Pagefind search/filter/empty/clear, light mode, no-JS navigation.");
 } finally { if(browser) await browser.close(); await new Promise(r=>server.close(r)); }

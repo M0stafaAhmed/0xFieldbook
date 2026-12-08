@@ -9,7 +9,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && pagefind --site dist && node scripts/leak-scan.mjs && node scripts/public-endpoint-scan.mjs",
+    "build": "astro build && node scripts/diagram-themes.mjs && pagefind --site dist && node scripts/leak-scan.mjs && node scripts/public-endpoint-scan.mjs",
     "preview": "astro preview",
     "check": "astro check"
   },

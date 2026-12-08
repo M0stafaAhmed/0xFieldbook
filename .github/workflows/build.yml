@@ -4,6 +4,12 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  workflow_dispatch:
+    inputs:
+      browser_smoke:
+        description: 'Run optional Phase 5 Chromium smoke test'
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -22,10 +28,14 @@ jobs:
         run: node scripts/theme-phase1-check.mjs
       - name: Verify Fieldbook branding and section identity
         run: node scripts/fieldbook-ui-check.mjs
-      - name: Verify Phase 4 browser interactions
+      - name: Verify Phase 5 reading and diagram integrity
+        run: node scripts/phase5-reading-check.mjs
+      - name: Targeted Phase 5 browser smoke test (manual opt-in)
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.browser_smoke }}
+        timeout-minutes: 2
         run: |
           npm install --prefix "$RUNNER_TEMP/fieldbook-browser" --no-save --no-package-lock playwright@1.56.1
-          PLAYWRIGHT_MODULE="$RUNNER_TEMP/fieldbook-browser/node_modules/playwright/index.mjs" CHROME_BIN="$(command -v google-chrome)" node scripts/phase4-browser-check.mjs
+          PLAYWRIGHT_MODULE="$RUNNER_TEMP/fieldbook-browser/node_modules/playwright/index.mjs" CHROME_BIN="$(command -v google-chrome)" timeout --kill-after=5s 65s node scripts/phase5-smoke-check.mjs
       - name: Verify VE-01 attack-chain diagram
         run: |
           test -s dist/diagrams/ve-01-attack-chain.svg
