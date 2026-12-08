@@ -70,3 +70,24 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   .search-toolbar label { flex-basis:100%; }
   .search-filter { flex:1 1 160px; min-width:0; }
 }
+
+/* Global return-to-top control. Keep below the sticky toolbar and modal layer. */
+.back-to-top {
+  position: fixed;
+  inset-inline-end: max(16px, env(safe-area-inset-right, 0px));
+  bottom: max(16px, env(safe-area-inset-bottom, 0px));
+  z-index: 9;
+  display: inline-grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid var(--control-border);
+  border-radius: 50%;
+  color: var(--text-primary);
+  background: var(--bg-surface-raised);
+  box-shadow: 0 3px 12px rgba(0, 0, 0, .22);
+  cursor: pointer;
+}
+.back-to-top:hover { color: var(--accent-amber); border-color: var(--accent-amber); }
+.back-to-top[hidden] { display: none; }

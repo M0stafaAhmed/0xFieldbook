@@ -11,6 +11,12 @@ for(const p of pages){
   assert.ok(section,p);groups.add(section);
   if(section!=="home") assert.match(html,/class="fieldbook-section-band"/);
   assert.match(html,/data-theme-controls/);
+  const menus=[...html.matchAll(/<ul class="fieldbook-nav-list">/g)];
+  assert.equal(menus.length,2,p+" shared navigation instances");
+  assert.doesNotMatch(html,/<li\b[^>]*class="sidebar-group-item"[^>]*data-section="search"/,p+" duplicate search menu entry");
+  assert.equal((html.match(/<a\b[^>]*class="search-link"[^>]*>/g)||[]).length,1,p+" toolbar search");
+  assert.equal((html.match(/<button\b[^>]*data-back-to-top\b[^>]*>/g)||[]).length,1,p+" back-to-top control");
+  assert.match(html,/<button\b[^>]*data-back-to-top\b[^>]*aria-label="Back to top"[^>]*hidden[^>]*>/,p+" accessible initially hidden control");
 }
 assert.deepEqual([...groups].sort(),["exam","home","lessons","machines","methodology","poc-library","search","timeline"]);
 const home=fs.readFileSync("dist/index.html","utf8");

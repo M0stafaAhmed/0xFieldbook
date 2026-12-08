@@ -13,6 +13,7 @@ import "../styles/reading.css";
 import FieldbookIcon from "../components/FieldbookIcon.astro";
 import { sectionFor, SECTION_LABELS } from "../lib/fieldbook-ui";
 import CodeCopy from "../components/CodeCopy.astro";
+import BackToTop from "../components/BackToTop.astro";
 import Sidebar from "../components/Sidebar.astro";
 import TopNav from "../components/TopNav.astro";
 
@@ -68,5 +69,6 @@ const section = sectionFor(currentRoute);
       </div>
     </div>
     <CodeCopy />
+    <BackToTop />
   </body>
 </html>

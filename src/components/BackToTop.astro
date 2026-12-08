@@ -1,0 +1,20 @@
+---
+ // Shared floating control; outside indexed document content.
+---
+<button type="button" class="back-to-top" data-back-to-top aria-label="Back to top" title="Back to top" hidden>
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>("[data-back-to-top]");
+  if (button) {
+    const update = () => { button.hidden = window.scrollY < 400; };
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("pageshow", update);
+    button.addEventListener("click", () => {
+      document.getElementById("main-content")?.focus({ preventScroll: true });
+      window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+    });
+    update();
+  }
+</script>
