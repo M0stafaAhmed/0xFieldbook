@@ -1,0 +1,46 @@
+/* Phase 1: theme controls and radial View Transition. No content/layout changes. */
+.theme-controls { display: none; }
+.theme-controls[data-ready] {
+  display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0;
+}
+.theme-toggle, .theme-system {
+  display: inline-grid; place-items: center; position: relative;
+  min-height: 44px; min-width: 44px; padding: 4px;
+  border: 1px solid var(--border-strong); border-radius: var(--radius-md);
+  background: var(--bg-surface); color: var(--text-primary);
+  font: inherit; cursor: pointer;
+}
+.theme-toggle { width: 44px; height: 44px; isolation: isolate; }
+.theme-toggle::before {
+  content: ""; position: absolute; inset: -3px; border-radius: 50%;
+  z-index: -1; background: var(--theme-preview-bg);
+  transform: scale(0); transition: transform 180ms cubic-bezier(.22,.8,.22,1);
+}
+.theme-toggle svg { position: relative; pointer-events: none; }
+.theme-sun { display: block; }
+.theme-moon { display: none; }
+:root[data-theme="light"] .theme-sun { display: none; }
+:root[data-theme="light"] .theme-moon { display: block; }
+.theme-toggle:focus-visible:not([data-reveal-suppressed])::before { transform: scale(1); }
+.theme-toggle:focus-visible:not([data-reveal-suppressed]) { color: var(--theme-preview-ink); }
+@media (hover: hover) and (pointer: fine) {
+  .theme-toggle:hover:not([data-reveal-suppressed])::before { transform: scale(1); }
+  .theme-toggle:hover:not([data-reveal-suppressed]) { color: var(--theme-preview-ink); }
+}
+.theme-system { font-size: var(--text-xs); color: var(--text-secondary); }
+.theme-system[aria-pressed="true"] { border-color: var(--accent-cyan); color: var(--accent-cyan); font-weight: 700; }
+:root[data-theme-transitioning]::view-transition-old(root),
+:root[data-theme-transitioning]::view-transition-new(root) {
+  animation: none; mix-blend-mode: normal;
+}
+:root[data-theme-transitioning]::view-transition-old(root) { z-index: 1; }
+:root[data-theme-transitioning]::view-transition-new(root) { z-index: 2; }
+:root[data-theme-transitioning]::view-transition-group(root) { animation: none; }
+@media (max-width: 480px) {
+  .top-nav { padding-inline: var(--space-2); gap: var(--space-2); }
+  .top-nav-actions { gap: var(--space-1); }
+  .search-link, .mobile-menu-toggle { padding-inline: var(--space-2); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .theme-toggle::before { transition: none; }
+}

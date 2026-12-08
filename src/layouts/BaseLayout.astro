@@ -6,6 +6,7 @@
 import "../styles/global.css";
 import "../styles/prose.css";
 import "../styles/interactive.css";
+import "../styles/theme.css";
 import CodeCopy from "../components/CodeCopy.astro";
 import Sidebar from "../components/Sidebar.astro";
 import TopNav from "../components/TopNav.astro";
@@ -21,6 +22,20 @@ const { title, currentRoute } = Astro.props;
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <script is:inline>
+      (() => {
+        const root = document.documentElement;
+        let preference = "system";
+        try {
+          const stored = localStorage.getItem("0xfieldbook-theme");
+          if (stored === "light" || stored === "dark" || stored === "system") preference = stored;
+        } catch {}
+        root.dataset.themePreference = preference;
+        root.dataset.theme = preference === "system"
+          ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
+          : preference;
+      })();
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title} · OSCP Exam PoC</title>
     <meta

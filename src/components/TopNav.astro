@@ -5,6 +5,7 @@
 // same visual row as the rest of the top-bar actions).
 import Breadcrumbs from "./Breadcrumbs.astro";
 import MobileNav from "./MobileNav.astro";
+import ThemeToggle from "./ThemeToggle.astro";
 
 interface Props {
   currentRoute: string;
@@ -17,6 +18,7 @@ const { currentRoute } = Astro.props;
     <Breadcrumbs currentRoute={currentRoute} />
   </div>
   <div class="top-nav-actions">
+    <ThemeToggle />
     <a href="/search" class="search-link" aria-label="Search the examination report">
       <span aria-hidden="true">&#128269;</span> Search
     </a>
