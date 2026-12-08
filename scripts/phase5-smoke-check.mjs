@@ -41,8 +41,12 @@ try {
   const state=()=>page.evaluate(()=>{
     const dark=document.querySelector('.doc-body [data-theme-image="dark"]');
     const light=document.querySelector('.doc-body [data-theme-image="light"]');
-    const code=document.querySelector('.doc-body pre.astro-code');
-    const token=code?.querySelector('span[style*="--shiki-dark:"]');
+    // A document can begin with a plain-text block. Select an actual dual-palette token.
+    const token=[...document.querySelectorAll('.doc-body pre.astro-code [style*="--shiki-dark:"][style*="--shiki-light:"]')].find(el=>{
+      const d=el.style.getPropertyValue("--shiki-dark").trim(), l=el.style.getPropertyValue("--shiki-light").trim();
+      return d && l && d!==l;
+    });
+    const code=token?.closest("pre");
     const shown=el=>!!el&&el.getClientRects().length>0&&getComputedStyle(el).display!=="none";
     return {theme:document.documentElement.dataset.theme,dark:shown(dark),light:shown(light),text:code?.textContent,ink:token?getComputedStyle(token).color:null,bg:code?getComputedStyle(code).backgroundColor:null};
   });
