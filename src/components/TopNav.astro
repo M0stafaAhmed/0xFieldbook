@@ -6,6 +6,7 @@
 import Breadcrumbs from "./Breadcrumbs.astro";
 import MobileNav from "./MobileNav.astro";
 import ThemeToggle from "./ThemeToggle.astro";
+import FieldbookIcon from "./FieldbookIcon.astro";
 
 interface Props {
   currentRoute: string;
@@ -21,7 +22,7 @@ const { currentRoute } = Astro.props;
   <div class="top-nav-actions">
     <ThemeToggle />
     <a href="/search" class="search-link" aria-label="Search the examination report">
-      <span aria-hidden="true">&#128269;</span> Search
+      <FieldbookIcon section="search" /><span class="nav-button-label">Search</span>
     </a>
     <MobileNav currentRoute={currentRoute} />
   </div>

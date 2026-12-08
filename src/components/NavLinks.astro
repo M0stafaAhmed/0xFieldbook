@@ -1,0 +1,43 @@
+---
+import { NAV_GROUPS, MACHINES } from "../data/navGroups";
+import { getGroupRoutes } from "../data/routes";
+import { sectionFor } from "../lib/fieldbook-ui";
+import FieldbookIcon from "./FieldbookIcon.astro";
+interface Props { currentRoute: string }
+const { currentRoute } = Astro.props;
+const normalize = (route: string) => route.replace(/\/+$/, "") || "/";
+const active = (route: string) => normalize(route) === normalize(currentRoute);
+const within = (route: string) => active(route) || (route !== "/" && normalize(currentRoute).startsWith(normalize(route) + "/"));
+---
+<ul class="fieldbook-nav-list">
+  {NAV_GROUPS.map(group => (
+    <li class="sidebar-group-item" data-section={sectionFor(group.indexRoute)}>
+      {group.expandable ? (
+        <details class="sidebar-group" open={within(group.indexRoute)}>
+          <summary class="fieldbook-nav-summary">
+            <span class="sidebar-link sidebar-group-label fieldbook-nav-label"><FieldbookIcon section={sectionFor(group.indexRoute)} />{group.label}</span>
+          </summary>
+          <ul class="sidebar-sublist">
+            <li><a href={group.indexRoute} class="sidebar-link" aria-current={active(group.indexRoute) ? "page" : undefined}>Overview</a></li>
+            {group.key === "Machines" ? MACHINES.map(m => (
+              <li>
+                <details class="machine-nav-group" open={within("/machines/" + m.slug)}>
+                  <summary class="sidebar-link">{m.id}</summary>
+                  <ul class="sidebar-sublist">
+                    {[{label:"Overview", href:"/machines/" + m.slug},{label:"User",href:"/machines/" + m.slug + "/user"},{label:"Root",href:"/machines/" + m.slug + "/root"}].map(item => (
+                      <li><a class="sidebar-link" href={item.href} aria-current={active(item.href) ? "page" : undefined}>{item.label}</a></li>
+                    ))}
+                  </ul>
+                </details>
+              </li>
+            )) : getGroupRoutes(group.key).filter(r => r.route !== group.indexRoute).map(r => (
+              <li><a href={r.route} class="sidebar-link" aria-current={active(r.route) ? "page" : undefined}>{r.title}</a></li>
+            ))}
+          </ul>
+        </details>
+      ) : (
+        <a href={group.indexRoute} class="sidebar-link" aria-current={active(group.indexRoute) ? "page" : undefined}><span class="fieldbook-nav-label"><FieldbookIcon section={sectionFor(group.indexRoute)} />{group.label}</span></a>
+      )}
+    </li>
+  ))}
+</ul>

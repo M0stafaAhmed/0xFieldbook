@@ -10,8 +10,10 @@ const SUGGESTED = [
 
 <section class="search-ui" data-search role="search" aria-label="Search the examination report">
   <label for="site-search" class="search-label">Search machines, methodology, lessons and PoCs</label>
-  <input id="site-search" class="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search the report" />
-  <p class="search-hint" id="search-hint">Press / to focus the search box, the Down arrow to move into the results, and Escape to return.</p>
+  <input id="site-search" class="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search the report" aria-describedby="search-hint" />
+  <p class="search-hint" id="search-hint">Type a query, then use Tab or the Down arrow to move into results. Escape clears the query or returns focus from results.</p>
+  <div class="search-toolbar"><label for="search-section">Section</label><select id="search-section" class="search-filter"><option value="">All sections</option><option>Examination Context</option><option>Machines</option><option>Methodology</option><option>Difficulties &amp; Lessons</option><option>Reusable PoC Library</option><option>Other</option></select><button type="button" class="search-clear" data-search-clear>Clear</button></div>
+  <noscript><p>Search requires JavaScript. Browse the navigation or section indexes instead.</p></noscript>
   <p class="search-status" data-search-status role="status" aria-live="polite">Type to search.</p>
   <div class="search-results" data-search-results></div>
   <div class="search-empty" data-search-empty hidden>
@@ -29,7 +31,10 @@ const SUGGESTED = [
     const out = root.querySelector<HTMLElement>("[data-search-results]")!;
     const empty = root.querySelector<HTMLElement>("[data-search-empty]")!;
     const emptyMsg = root.querySelector<HTMLElement>("[data-search-empty-msg]")!;
-    const GROUP_ORDER = ["Examination Context", "Machines", "Methodology", "Difficulties & Lessons", "Reusable PoC Library"];
+    const filter = root.querySelector<HTMLSelectElement>("#search-section")!;
+    const clearButton = root.querySelector<HTMLButtonElement>("[data-search-clear]")!;
+    let results: any[] = [];
+    let activeQuery = "";
     let pagefind: any;
     let token = 0;
     let timer: number | undefined;
@@ -61,56 +66,43 @@ const SUGGESTED = [
 
     const clear = () => { out.replaceChildren(); empty.hidden = true; };
 
+    const render = () => {
+      clear();
+      const selected = filter.value;
+      const items = results.filter(it => !selected || (it.filters?.group?.[0] ?? "Other") === selected);
+      if (!items.length) {
+        emptyMsg.textContent = `No results for “${activeQuery}”${selected ? ` in ${selected}` : ""}.`;
+        empty.hidden = false;
+        status.textContent = emptyMsg.textContent;
+        return;
+      }
+      const ol = document.createElement("ol");
+      ol.className = "search-list";
+      for (const it of items) {
+        const li = document.createElement("li"); li.className = "search-result";
+        const category = document.createElement("span"); category.className = "search-result-meta"; category.textContent = it.filters?.group?.[0] ?? "Other";
+        const a = document.createElement("a"); a.href = it.url; a.className = "search-result-title"; a.textContent = it.meta?.title ?? it.url;
+        const p = document.createElement("p"); p.className = "search-result-excerpt"; p.append(...excerptNodes(it.excerpt ?? ""));
+        li.append(category, a, p); ol.append(li);
+      }
+      out.append(ol);
+      status.textContent = `${items.length} of ${results.length} result${results.length === 1 ? "" : "s"} for “${activeQuery}”.`;
+    };
     const run = async (q: string) => {
       const mine = ++token;
       const query = q.trim();
       const url = new URL(window.location.href);
       if (query) url.searchParams.set("q", query); else url.searchParams.delete("q");
       history.replaceState(null, "", url);
-      if (!query) { clear(); status.textContent = "Type to search."; return; }
+      results = []; activeQuery = ""; clear();
+      if (!query) { status.textContent = "Type to search."; return; }
       status.textContent = "Searching…";
       try {
         const pf = await load();
         const res = await pf.search(query);
-        const items = await Promise.all(res.results.slice(0, 40).map((r: any) => r.data()));
+        const items = await Promise.all(res.results.map((r: any) => r.data()));
         if (mine !== token) return;
-        clear();
-        if (!items.length) {
-          emptyMsg.textContent = `No results for “${query}”.`;
-          empty.hidden = false;
-          status.textContent = `No results for “${query}”.`;
-          return;
-        }
-        const groups = new Map<string, any[]>();
-        for (const it of items) {
-          const g = it.filters?.group?.[0] ?? "Other";
-          groups.set(g, [...(groups.get(g) ?? []), it]);
-        }
-        const names = [...groups.keys()].sort((a, b) => (GROUP_ORDER.indexOf(a) + 1 || 99) - (GROUP_ORDER.indexOf(b) + 1 || 99));
-        for (const name of names) {
-          const sec = document.createElement("section");
-          sec.className = "search-group";
-          const h = document.createElement("h2");
-          h.textContent = `${name} (${groups.get(name)!.length})`;
-          const ol = document.createElement("ol");
-          ol.className = "search-list";
-          for (const it of groups.get(name)!) {
-            const li = document.createElement("li");
-            li.className = "search-result";
-            const a = document.createElement("a");
-            a.href = it.url;
-            a.className = "search-result-title";
-            a.textContent = it.meta?.title ?? it.url;
-            const p = document.createElement("p");
-            p.className = "search-result-excerpt";
-            p.append(...excerptNodes(it.excerpt ?? ""));
-            li.append(a, p);
-            ol.append(li);
-          }
-          sec.append(h, ol);
-          out.append(sec);
-        }
-        status.textContent = `${items.length} result${items.length === 1 ? "" : "s"} for “${query}”.`;
+        results = items; activeQuery = query; render();
       } catch (err) {
         if (mine !== token) return;
         clear();
@@ -120,11 +112,17 @@ const SUGGESTED = [
       }
     };
 
-    input.addEventListener("input", () => { window.clearTimeout(timer); timer = window.setTimeout(() => run(input.value), 200); });
+    input.addEventListener("input", () => {
+      ++token; results = []; activeQuery = ""; clear();
+      status.textContent = input.value.trim() ? "Searching…" : "Type to search.";
+      window.clearTimeout(timer); timer = window.setTimeout(() => run(input.value), 200);
+    });
+    filter.addEventListener("change", () => { if (activeQuery) render(); });
+    clearButton.addEventListener("click", () => { window.clearTimeout(timer); input.value = ""; filter.value = ""; run(""); input.focus(); });
     input.addEventListener("keydown", (e) => {
       if (e.key === "Enter") { window.clearTimeout(timer); run(input.value); }
       else if (e.key === "ArrowDown") { const first = out.querySelector<HTMLAnchorElement>("a"); if (first) { e.preventDefault(); first.focus(); } }
-      else if (e.key === "Escape" && input.value) { input.value = ""; run(""); }
+      else if (e.key === "Escape" && input.value) { window.clearTimeout(timer); input.value = ""; run(""); }
     });
     out.addEventListener("keydown", (e) => {
       const links = [...out.querySelectorAll<HTMLAnchorElement>("a")];
@@ -133,12 +131,6 @@ const SUGGESTED = [
       if (e.key === "ArrowDown") { e.preventDefault(); links[Math.min(i + 1, links.length - 1)].focus(); }
       else if (e.key === "ArrowUp") { e.preventDefault(); (i === 0 ? input : links[i - 1]).focus(); }
       else if (e.key === "Escape") { e.preventDefault(); input.focus(); }
-    });
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "/" && !e.ctrlKey && !e.metaKey && !e.altKey && !(e.target instanceof HTMLInputElement) && !(e.target instanceof HTMLTextAreaElement)) {
-        e.preventDefault();
-        input.focus();
-      }
     });
     const initial = new URL(window.location.href).searchParams.get("q");
     if (initial) { input.value = initial; run(initial); }
